@@ -1,0 +1,17 @@
+root = true
+
+# Save every source file as UTF-8. An earlier save in another encoding replaced
+# characters such as é, –, … and → with "?" across the website and admin app.
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{js,jsx,json,css,html,md}]
+indent_size = 2
+end_of_line = lf
+
+[*.{csproj,props,slnx,xaml}]
+indent_size = 2

@@ -1,0 +1,26 @@
+<UserControl x:Class="GalleFort.Admin.Views.EnquiriesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- DataContext: EnquiriesViewModel -->
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}"
+               Text="Messages sent from the website's contact page, newest first. Use sample data in demonstrations." />
+    <Border DockPanel.Dock="Bottom" Style="{StaticResource Panel}" Margin="0,10,0,0" MinHeight="110">
+      <StackPanel>
+        <TextBlock FontWeight="SemiBold">
+          <Run Text="{Binding Selected.Name, Mode=OneWay, FallbackValue=''}" />
+          <Run Text="{Binding Selected.Email, Mode=OneWay, FallbackValue=''}" Foreground="{StaticResource Muted}" />
+        </TextBlock>
+        <TextBlock Text="{Binding Selected.Message, FallbackValue='Select an enquiry to read it in full.'}" Style="{StaticResource Wrap}" Margin="0,4,0,0" />
+      </StackPanel>
+    </Border>
+    <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutomationProperties.Name="Enquiries">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Received (UTC)" Binding="{Binding CreatedAtUtc, StringFormat=g}" Width="150" />
+        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="160" />
+        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="210" />
+        <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,50 @@
+<UserControl x:Class="GalleFort.Admin.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- DataContext: DashboardViewModel -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+      <TextBlock Text="Listings by category" Style="{StaticResource Subheading}" />
+      <WrapPanel>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Hotels and stays" /><TextBlock Text="{Binding Counts.Hotels}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Attractions" /><TextBlock Text="{Binding Counts.Attractions}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Food and drink" /><TextBlock Text="{Binding Counts.Food}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+      </WrapPanel>
+
+      <TextBlock Text="Listings by status" Style="{StaticResource Subheading}" />
+      <WrapPanel>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Drafts" /><TextBlock Text="{Binding Counts.Drafts}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Waiting for approval" /><TextBlock Text="{Binding Counts.PendingListings}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Published" /><TextBlock Text="{Binding Counts.Published}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+        <Border Style="{StaticResource CountCard}"><StackPanel><TextBlock Text="Hidden" /><TextBlock Text="{Binding Counts.Hidden}" Style="{StaticResource CountValue}" /></StackPanel></Border>
+      </WrapPanel>
+
+      <TextBlock Text="Visitor activity" Style="{StaticResource Subheading}" />
+      <WrapPanel>
+        <Border Style="{StaticResource CountCard}">
+          <StackPanel>
+            <TextBlock Text="Reviews to moderate" />
+            <TextBlock Text="{Binding Counts.PendingReviews}" Style="{StaticResource CountValue}" />
+            <Button Content="Open review moderation" Command="{Binding OpenCommand}" CommandParameter="Reviews" Margin="0,8,0,0" />
+          </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CountCard}">
+          <StackPanel>
+            <TextBlock Text="Enquiries received" />
+            <TextBlock Text="{Binding Counts.Enquiries}" Style="{StaticResource CountValue}" />
+            <Button Content="Open enquiries" Command="{Binding OpenCommand}" CommandParameter="Enquiries" Margin="0,8,0,0" />
+          </StackPanel>
+        </Border>
+      </WrapPanel>
+
+      <TextBlock Text="Latest enquiries" Style="{StaticResource Subheading}" />
+      <DataGrid ItemsSource="{Binding RecentEnquiries}" MaxHeight="260" AutomationProperties.Name="Latest enquiries">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Received (UTC)" Binding="{Binding CreatedAtUtc, StringFormat=g}" Width="150" />
+          <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="170" />
+          <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

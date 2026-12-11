@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GalleFort.Shared/GalleFort.Shared.csproj" />
+    <Project Path="src/GalleFort.Api/GalleFort.Api.csproj" />
+    <Project Path="src/GalleFort.Admin/GalleFort.Admin.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GalleFort.Tests/GalleFort.Tests.csproj" />
+  </Folder>
+</Solution>

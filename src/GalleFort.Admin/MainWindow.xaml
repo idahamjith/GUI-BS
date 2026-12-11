@@ -1,0 +1,65 @@
+<Window x:Class="GalleFort.Admin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:GalleFort.Admin.ViewModels"
+        xmlns:views="clr-namespace:GalleFort.Admin.Views"
+        Title="Galle Fort Tourism — Staff" Width="1240" Height="820" MinWidth="860" MinHeight="600"
+        Background="{StaticResource Paper}" Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="14"
+        PreviewKeyDown="OnActivity" PreviewMouseDown="OnActivity">
+  <Window.Resources>
+    <!-- Each screen view model is shown with its matching view. -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ListingManagerViewModel}"><views:ListingManagerView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ReviewModerationViewModel}"><views:ReviewModerationView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:EnquiriesViewModel}"><views:EnquiriesView /></DataTemplate>
+    <DataTemplate DataType="{x:Type vm:StaffAccountsViewModel}"><views:StaffAccountsView /></DataTemplate>
+  </Window.Resources>
+
+  <Grid Margin="24,18,24,14">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <DockPanel Margin="0,0,0,12">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                  Visibility="{Binding SignedIn, Converter={StaticResource Show}}">
+        <TextBlock Text="{Binding StaffName}" VerticalAlignment="Center" Margin="0,0,12,7" Foreground="{StaticResource Muted}" />
+        <Button Content="Sign _out" Command="{Binding SignOutCommand}" />
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="Galle Fort Tourism" FontFamily="Georgia" FontSize="31" />
+        <TextBlock Text="Tourism Board staff" Foreground="{StaticResource Muted}" />
+      </StackPanel>
+    </DockPanel>
+
+    <!-- Navigation: Alt + underlined letter. Staff accounts is shown to administrators only. -->
+    <WrapPanel Grid.Row="1" Visibility="{Binding SignedIn, Converter={StaticResource Show}}" Margin="0,0,0,4">
+      <Button Content="_Dashboard" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
+      <Button Content="_Hotels" Command="{Binding NavigateCommand}" CommandParameter="Hotels" />
+      <Button Content="_Attractions" Command="{Binding NavigateCommand}" CommandParameter="Attractions" />
+      <Button Content="_Food" Command="{Binding NavigateCommand}" CommandParameter="Food" />
+      <Button Content="Re_views" Command="{Binding NavigateCommand}" CommandParameter="Reviews" />
+      <Button Content="_Enquiries" Command="{Binding NavigateCommand}" CommandParameter="Enquiries" />
+      <Button Content="Staff a_ccounts" Command="{Binding NavigateCommand}" CommandParameter="Staff"
+              Visibility="{Binding IsAdministrator, Converter={StaticResource Show}}" />
+      <Button Content="_Refresh" Command="{Binding RefreshCommand}" />
+    </WrapPanel>
+
+    <views:LoginView Grid.Row="2" Visibility="{Binding SignedOut, Converter={StaticResource Show}}" />
+
+    <DockPanel Grid.Row="2" Visibility="{Binding SignedIn, Converter={StaticResource Show}}">
+      <TextBlock DockPanel.Dock="Top" Text="{Binding Current.Title}" Style="{StaticResource Heading}" />
+      <ContentControl Content="{Binding Current}" Focusable="False" />
+    </DockPanel>
+
+    <!-- Status messages for every operation. LiveSetting makes screen readers announce them. -->
+    <DockPanel Grid.Row="3" Margin="0,10,0,0">
+      <TextBlock DockPanel.Dock="Right" Text="Working…" Foreground="{StaticResource Muted}"
+                 Visibility="{Binding Busy, Converter={StaticResource Show}}" />
+      <TextBlock Text="{Binding Notice}" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+    </DockPanel>
+  </Grid>
+</Window>

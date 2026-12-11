@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+**/node_modules/
+src/GalleFort.Api/wwwroot/
+.vs/
+*.user
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+/*.pdf
